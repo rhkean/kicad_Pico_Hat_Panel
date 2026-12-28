@@ -2,7 +2,7 @@
 
 One ESP32-S3 D1 Pico and one WLED UnderGlow Hat on a single panel, for assembly by JLCPCB.
 
-**Do not edit the panel board by hand.** It is built from the two board files, which must sit in folders next to this one. They come from [kicad_ESP32-S3_D1_Pico](https://github.com/rhkean/kicad_ESP32-S3_D1_Pico) (folder `ESP32-S3_D1_Pico`) and [kicad_ESP32-S3_WLED_UnderGlow_Hat](https://github.com/rhkean/kicad_ESP32-S3_WLED_UnderGlow_Hat) (folder `ESP32-S3_WLED_UnderGlow_Hat`), both on the `kicad-10` branch. After changing either board, close KiCad and run:
+**Do not edit the panel board by hand.** It is built from the two board files, which must sit in folders next to this one. They come from [kicad_ESP32-S3_D1_Pico](https://github.com/rhkean/kicad_ESP32-S3_D1_Pico) (folder `ESP32-S3_D1_Pico`) and [kicad_ESP32-S3_WLED_UnderGlow_Hat](https://github.com/rhkean/kicad_ESP32-S3_WLED_UnderGlow_Hat) (folder `ESP32-S3_WLED_UnderGlow_Hat`), both on the `master` branch. After changing either board, close KiCad and run:
 
 ```
 python3 build_panel.py
