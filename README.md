@@ -15,7 +15,7 @@ This rebuilds the panel and everything in `jlcpcb/production_files/`. The two bo
 - 78 x 70 mm, 6 layers, 1.6 mm. JLCPCB's Standard assembly needs at least 70 x 70 mm.
 - A frame surrounds both boards. Each board is held by four break-off tabs with 0.6 mm holes.
 - Four 2 mm tooling holes, and three fiducials on each side.
-- 176 parts: 129 on top and 47 on the bottom, 32 different part numbers.
+- 179 parts: 129 on top and 50 on the bottom, 30 different part numbers.
 - Net names start with `Pico/` or `Hat/`, so the rule check treats the two boards separately.
 
 ## Ordering

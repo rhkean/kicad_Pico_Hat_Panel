@@ -22,7 +22,10 @@ BOARD_W = 31.0
 TAB, TAB_ROWS = 4.0, (5.61, 23.39)   # tab height; tab centres, between header pins
 BITE, BITE_PITCH, BITES, BITE_OUT = 0.6, 0.85, 5, 0.26
 # Rotation fixes for JLCPCB, as (footprint name pattern, degrees)
-ROTATE = [(r"^SW_SPST_B3", 90)]
+# From the JLCPCB preview, 2026-12-28. The buttons and the CMC look the same turned 180.
+ROTATE = [(r"^Texas_DYC-8_SOT-5X3", 270), (r"^QFN-16-1EP_3x3mm", 270), (r"^WDFN6-4_2\.05x2\.05mm", 270), (r"^CMC_0805", 270)]
+# Placed at the footprint origin: the pads include large copper shapes, so their centre is not the chip
+AT_ORIGIN = {"Chip Antenna 0402"}
 # Mating or placeholder symbols that are not real parts
 NOT_PLACED = {"U201", "U301", "NT801"}
 
@@ -203,6 +206,7 @@ def production(b, folder):
             if box is None: box = q
             else: box.Merge(q)
         c = box.GetCenter(); top = f.GetLayer() == pcbnew.F_Cu; name = str(f.GetFPID().GetLibItemName())
+        if name in AT_ORIGIN: c = f.GetPosition()
         rot = f.GetOrientationDegrees() if top else 180 - f.GetOrientationDegrees()
         rot += next((v for k, v in ROTATE if re.search(k, name)), 0)
         cpl.append([r, f.GetValue(), name, round((c.x - org.x) / 1e6, 4), round((org.y - c.y) / 1e6, 4), round(rot % 360, 2), "top" if top else "bottom"])
