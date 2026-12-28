@@ -25,11 +25,20 @@ This rebuilds the panel and everything in `jlcpcb/production_files/`. The two bo
 | Delivery format | Panel by Customer |
 | Different designs | 2 |
 | Layers and thickness | 6 layers, 1.6 mm |
-| Vias | Filled and capped |
+| Layer sequence | CuTop, CuIn1, CuIn2, CuIn3, CuIn4, CuBottom |
+| Material | FR4 TG155 (TG135 also works) |
+| Surface finish | ENIG |
+| Copper weight | 1 oz outer, 0.5 oz inner |
+| Layer stackup | JLC06161H-3313; the antenna trace depends on it |
+| Vias | Epoxy filled and capped |
+| Smallest via | 0.2 mm hole, 0.45 mm pad |
+| Mark on PCB | 2D barcode, 5 x 5 mm, Specify Position; each board has a white square on the back |
+| Confirm production file | Yes |
+| Confirm parts placement | Yes |
 | Assembly | Standard, both sides |
 | BOM and CPL | They cover the whole panel; do not repeat them |
 
-Upload the three files in `jlcpcb/production_files/`. In JLCPCB's preview, check the rotation of every chip, diode, LED and connector. Only the two buttons have a rotation correction (90 degrees), the same as in the Pico's v1.1 files.
+Upload the three files in `jlcpcb/production_files/`. In JLCPCB's preview, check the rotation of every chip, diode, LED and connector. `build_panel.py` corrects the rotation of U806, U903, U910, Q901 and CMC701 by 270 degrees, and places the antenna at the centre of its chip. The preview has no picture for the PMEG4002 diodes, CN301 and CN302, so check those in the placement that JLCPCB sends for approval.
 
 After breaking the boards out, sand off what is left of the tabs.
 
