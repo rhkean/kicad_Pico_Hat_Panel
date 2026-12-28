@@ -1,0 +1,10 @@
+*.kicad_prl
+*.kicad_sch-bak
+.history/
+\#auto_saved_files#
+_autosave*
+*.lck
+tmp/
+*-backups/
+jlcpcb/gerber/
+
